@@ -1,0 +1,6 @@
+{
+  "name": "RDS Radyo",
+  "description": "Canlı FM radyo alıcısı, RDS bilgi ekranı, frekans tarayıcı ve Android uyumlu kurulabilir PWA radyo uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

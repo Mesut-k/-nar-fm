@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --chassis-bg: #111317;
+  --chassis-surface: #181b21;
+  --chassis-elevated: #21252d;
+  --chassis-border: rgba(255, 255, 255, 0.08);
+  --oled-bg: #0c0e11;
+  --oled-amber: #f59e0b;
+  --oled-amber-bright: #fbbf24;
+  --oled-amber-dim: #78510f;
+}
+
+html,
+body {
+  background-color: var(--chassis-bg);
+  color: #e8eaed;
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Brushed metal subtle grain on chassis surface */
+.receiver-surface {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.028) 0%, rgba(255, 255, 255, 0) 100%),
+    var(--chassis-surface);
+  border: 1px solid var(--chassis-border);
+}
+
+.oled-screen {
+  background: radial-gradient(ellipse at 50% 0%, rgba(245, 158, 11, 0.09) 0%, rgba(12, 14, 17, 0) 68%),
+    var(--oled-bg);
+  border: 1px solid rgba(245, 158, 11, 0.16);
+}
+
+/* Hardware range slider styling for FM dial & volume */
+input[type="range"].tuner-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].tuner-range:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 4px;
+  border-radius: 9999px;
+}
+
+input[type="range"].tuner-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+input[type="range"].tuner-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #fbbf24;
+  border: 2px solid #111317;
+  margin-top: -7px;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].tuner-range::-webkit-slider-thumb:hover,
+input[type="range"].tuner-range::-webkit-slider-thumb:active {
+  transform: scale(1.15);
+}
+
+input[type="range"].tuner-range::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+input[type="range"].tuner-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #fbbf24;
+  border: 2px solid #111317;
+}
+
+/* Smooth RDS RadioText marquee */
+@keyframes rds-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  15% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.rds-marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+  animation: rds-marquee 18s linear infinite;
+}
+
+.rds-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes bar-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.24);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.spectrum-bar-active {
+  transform-origin: bottom;
+  will-change: transform;
+  animation: bar-bounce var(--bar-dur, 0.75s) ease-in-out infinite;
+  animation-delay: var(--bar-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rds-marquee-track,
+  .spectrum-bar-active {
+    animation: none !important;
+  }
+}
+
+/* Safe area bottom padding for installed standalone Android/iOS */
+.pb-safe {
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+}
+
+/* Clean custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
